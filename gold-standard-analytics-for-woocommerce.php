@@ -2,8 +2,8 @@
 /**
  * Plugin Name: COA Library – Certificates of Analysis for WooCommerce
  * Plugin URI: https://www.goldstandardanalytics.com/woocommerce
- * Description: A COA library for WooCommerce: certificates of analysis and lab test results on product pages, order emails, receipts and invoices, from any laboratory or from Gold Standard Analytics.
- * Version: 2.1.0
+ * Description: A COA library for WooCommerce: certificates of analysis from product testing, peptide testing and any laboratory on product pages, order emails, receipts and invoices, with optional Gold Standard Analytics lab ordering.
+ * Version: 2.1.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Gold Standard Analytics LLC
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GOLDSTAN_VERSION', '2.1.0' );
+define( 'GOLDSTAN_VERSION', '2.1.1' );
 define( 'GOLDSTAN_FILE', __FILE__ );
 define( 'GOLDSTAN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GOLDSTAN_URL', plugin_dir_url( __FILE__ ) );

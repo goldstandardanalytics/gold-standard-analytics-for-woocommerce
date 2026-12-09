@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- Readme and listing improvements; source code link (`== Source code ==`, github.com/goldstandardanalytics/gold-standard-analytics-for-woocommerce). Tags: coa, certificate of analysis, lab results, product testing, peptide testing. No code changes besides the version.
+
 ## 2.1.0
 
 WordPress.org review (pending submission `gold-standard-analytics-for-woocommerce`, pre-review 21 Sep 2026):

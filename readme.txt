@@ -1,27 +1,33 @@
 === COA Library – Certificates of Analysis for WooCommerce ===
 Contributors: goldstandardanalytics
-Tags: coa, certificate of analysis, lab results, third-party testing, product certificates
+Tags: coa, certificate of analysis, lab results, product testing, peptide testing
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-COA library for WooCommerce: certificates of analysis and lab test results on product pages, emails and receipts, from any third-party testing lab.
+A COA library for WooCommerce: certificates of analysis from product testing, peptide testing and any third-party lab on product pages and receipts.
 
 == Description ==
 
-COA Library puts each product's certificates of analysis (COAs) and lab test results where shoppers look for proof of third-party testing: on the product page, in a searchable COA library page, in order emails, on receipts and on invoices. Upload certificates from any laboratory, or connect a Gold Standard Analytics account so its certificates attach to the right product and lot on their own.
+COA Library is a WooCommerce plugin for brands that publish third-party product testing results: peptides, supplements, cosmetics and other products tested by an independent laboratory. It puts each product's certificates of analysis (COAs) and lab test results where shoppers look for proof: on the product page, in a searchable COA library page, in order emails, on receipts and on invoices. Upload certificates from any laboratory, or connect a Gold Standard Analytics account so its certificates attach to the right product and lot on their own.
 
 Everything below works with certificates from any lab and without an account or payment. An account adds the laboratory's own services: ordering tests and receiving its certificates automatically.
 
 = How it works =
 
 1. Upload a COA PDF on a product, with the laboratory name, certificate number, compound and lot.
-2. The product page shows a "Certificates of analysis" panel with the PDF, the lab, the lot and the purity.
+2. The product page shows a "Certificates of analysis" panel with the PDF, the lab and the lot.
 3. A COA library page lists every certificate in the store, searchable by product, compound and lot.
 4. Each order line remembers the certificate of the product as it was bought, so receipts and order emails show the right lab results.
+
+= For peptide, supplement and cosmetics brands =
+
+* Peptide testing: show each lot's certificate with the laboratory and the lot next to the PDF, and the purity for certificates from Gold Standard Analytics.
+* Supplement and cosmetics testing: publish potency, heavy metals or microbial results from any lab as a COA PDF, labelled with the lab and the lot.
+* One certificate per product, per size or per lot: variable products can carry a certificate for each variation.
 
 = Lab results on the product page =
 
@@ -31,7 +37,7 @@ Everything below works with certificates from any lab and without an account or 
 * Variable products: each variation can have its own certificate, and the panel follows the shopper's choice.
 * Optional: a "View lab results" button under Add to cart, a "Lab tested" chip on shop pages, and short questions and answers drawn from the certificate.
 
-= A COA library page =
+= A COA library page for your store =
 
 * One page listing every certificate of analysis in the store, searchable by product, compound and lot. Create it with one click on the Growth tab, or place the block or the [goldstan_coa_library] shortcode on any page.
 * Each certificate is described with schema.org Certification markup, credited to the laboratory that issued it, and added to WooCommerce's product markup.
@@ -80,6 +86,14 @@ To connect a Gold Standard Analytics account (optional): on the Connection tab p
 WP-Cron must run for scheduled emails and certificate checks. On low-traffic sites, set up a real cron job for wp-cron.php.
 
 == Frequently Asked Questions ==
+
+= Can I show peptide testing COAs? =
+
+Yes. Upload the COA PDF on the peptide product with the laboratory, certificate number, compound and lot; the panel shows the lab and the lot next to the PDF. Each size or lot of a variable product can have its own certificate. Peptide testing COAs from Gold Standard Analytics attach on their own and also show the purity.
+
+= Does it work with product testing results from any lab? =
+
+Yes. Certificates from any third-party testing laboratory work without an account and without payment: the product panel, the COA library page, emails, receipts and invoices. Each one is labelled with the laboratory that issued it.
 
 = How do I show a certificate of analysis on a WooCommerce product page? =
 
@@ -135,8 +149,8 @@ The plugin removes its settings, credentials, mappings, certificate data on prod
 
 == Screenshots ==
 
-1. Certificates of analysis on a WooCommerce product page: lab, lot, purity, PDF and verification buttons, and the "View lab results" button.
-2. The COA library page: every lab result in the store, searchable by product, compound and lot.
+1. A peptide testing certificate of analysis on a WooCommerce product page: lab, lot, purity, PDF and verification buttons, and the "View lab results" button.
+2. The COA library page: every product testing result in the store, searchable by product, compound and lot.
 3. Appearance tab: layouts, color presets, fields and how PDFs open, with a live preview.
 4. Emails and receipts tab: the certificates email, receipts, invoices and PDF attachments.
 5. Lab certificates under each order line on the customer's order confirmation.
@@ -169,7 +183,14 @@ A developer can point the plugin at another API address with the goldstan_api_ba
 
 The plugin suggests privacy-policy text under Settings > Privacy. Review it against your own practices. Customer data never goes to Gold Standard Analytics unless a customer ticks the optional checkout box to receive certificates from Gold Standard. Email addresses in the plugin's activity log are stored only as a one-way hash.
 
+== Source code ==
+
+The plugin's source code is public at https://github.com/goldstandardanalytics/gold-standard-analytics-for-woocommerce. Each release there is the same package as on WordPress.org.
+
 == Changelog ==
+
+= 2.1.1 =
+* Readme and listing improvements; source code link.
 
 = 2.1.0 =
 * Changed: the plugin is now called "COA Library – Certificates of Analysis for WooCommerce" in the plugin directory.
@@ -275,6 +296,9 @@ The plugin suggests privacy-policy text under Settings > Privacy. Review it agai
 * Adds intentional connection, catalog sync, exact product/variation configuration, idempotent quote/order creation, signed webhook processing, status polling, and fail-closed local COA publishing.
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+Readme and listing improvements, and a link to the public source code. No code changes.
 
 = 2.1.0 =
 New name in the plugin directory, goldstan_ names for everything the plugin stores (moved automatically), and the "Verified by" link as its own opt-in.

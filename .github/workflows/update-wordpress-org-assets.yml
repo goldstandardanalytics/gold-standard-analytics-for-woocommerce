@@ -1,0 +1,63 @@
+# Updates only readme.txt and the directory assets (banners, icons,
+# screenshots) on WordPress.org, without a new release, when they change on
+# main.
+#
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD, which the owner
+# adds only after WordPress.org approves the plugin. Until both exist the
+# "gate" job reports that and the update job never starts.
+name: Update WordPress.org readme and assets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "readme.txt"
+      - ".wordpress-org/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org-svn
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Check that WordPress.org credentials exist
+    if: github.repository == 'goldstandardanalytics/gold-standard-analytics-for-woocommerce'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SVN_USERNAME and SVN_PASSWORD are not set, so nothing was updated. Add them after WordPress.org approves the plugin."
+          fi
+
+  update:
+    name: Update readme.txt and assets on WordPress.org
+    needs: gate
+    if: needs.gate.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Update
+        uses: 10up/action-wordpress-plugin-asset-update@2480306f6f693672726d08b5917ea114cb2825f7 # 2.2.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: gold-standard-analytics-for-woocommerce
+          ASSETS_DIR: .wordpress-org
+          README_NAME: readme.txt
+          IGNORE_OTHER_FILES: true

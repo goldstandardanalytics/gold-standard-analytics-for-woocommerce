@@ -1,0 +1,84 @@
+# Deploys a tagged release to the WordPress.org plugin SVN repository:
+# the plugin to trunk/ and tags/<version>/, .wordpress-org/ to assets/.
+#
+# Needs the repository secrets SVN_USERNAME and SVN_PASSWORD, which the owner
+# adds only after WordPress.org approves the plugin. Until both exist the
+# "gate" job reports that and the deploy job never starts.
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to deploy, for example v2.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wordpress-org-svn
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: Check that WordPress.org credentials exist
+    if: github.repository == 'goldstandardanalytics/gold-standard-analytics-for-woocommerce'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::SVN_USERNAME and SVN_PASSWORD are not set, so nothing was deployed. Add them after WordPress.org approves the plugin."
+          fi
+
+  deploy:
+    name: Deploy to the WordPress.org SVN repository
+    needs: gate
+    if: needs.gate.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
+
+      - name: Check that the tag, the Version header and the Stable tag agree
+        id: version
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::Not a release tag: $TAG"; exit 1 ;; esac
+          version="${TAG#v}"
+          header=$(sed -n 's/^[[:space:]]*\*[[:space:]]*Version:[[:space:]]*//p' gold-standard-analytics-for-woocommerce.php | head -n 1 | tr -d '\r ')
+          stable=$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | head -n 1 | tr -d '\r ')
+          if [ "$header" != "$version" ] || [ "$stable" != "$version" ]; then
+            echo "::error::Tag $TAG, Version header '$header' and Stable tag '$stable' must match."
+            exit 1
+          fi
+          if grep -qi 'Update URI' gold-standard-analytics-for-woocommerce.php || [ -e includes/class-updater.php ]; then
+            echo "::error::This is not the WordPress.org build: it has an updater or an Update URI."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: gold-standard-analytics-for-woocommerce
+          VERSION: ${{ steps.version.outputs.version }}
+          ASSETS_DIR: .wordpress-org

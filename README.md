@@ -4,6 +4,8 @@ A COA library for WooCommerce: certificates of analysis (COAs) and lab test resu
 
 This repository is the public source of the plugin. The files at its root are exactly the package submitted to the WordPress.org Plugin Directory (slug `gold-standard-analytics-for-woocommerce`), with no self-updater and no `Update URI` header.
 
+**Source code:** https://github.com/goldstandardanalytics/gold-standard-analytics-for-woocommerce (this repository). The plugin's `readme.txt` links here under Source code.
+
 ## Install
 
 - **From WordPress.org** (once the plugin is approved): Plugins > Add New Plugin, search for "COA Library", install and activate.

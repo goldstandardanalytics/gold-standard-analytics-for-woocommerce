@@ -1,0 +1,90 @@
+/* Gold Standard Analytics for WooCommerce: certificates on the storefront.
+ * Colors come from CSS custom properties set per store (Appearance tab);
+ * fonts are inherited from the theme. */
+.gsa-ui{--gsa-accent:#2f3a40;--gsa-accent-text:#fff;--gsa-surface:#fff;--gsa-text:#1d2327;--gsa-muted:#5b6168;--gsa-border:#dcdcde;--gsa-radius:8px}
+.gsa-icon{width:1.1em;height:1.1em;flex:0 0 auto;vertical-align:-.18em}
+
+/* Panel */
+.gsa-coa{margin:1.5em 0;color:var(--gsa-text);font-size:.95em;line-height:1.45}
+.gsa-coa__heading{font-size:1.15em;margin:0 0 .6em;color:var(--gsa-text)}
+.gsa-coa__list{list-style:none;margin:0;padding:0;display:grid;gap:.75em}
+.gsa-coa__item{margin:0;padding:1em;background:var(--gsa-surface);border:1px solid var(--gsa-border);border-radius:var(--gsa-radius)}
+.gsa-coa__head{display:flex;gap:.6em;align-items:flex-start}
+.gsa-coa__head .gsa-icon{color:var(--gsa-accent);margin-top:.15em}
+.gsa-coa__titles{display:flex;flex-direction:column;gap:.1em;min-width:0}
+.gsa-coa__title{font-weight:600;color:var(--gsa-text);overflow-wrap:anywhere}
+a.gsa-coa__title{text-decoration:underline;text-underline-offset:2px}
+.gsa-coa__issuer,.gsa-coa__variation{color:var(--gsa-muted);font-size:.88em;margin:0}
+.gsa-coa__meta{display:flex;flex-wrap:wrap;gap:.35em 1.25em;margin:.7em 0 0;padding:0}
+.gsa-coa__meta div{margin:0}
+.gsa-coa__meta dt{display:inline;color:var(--gsa-muted);font-size:.85em;margin:0}
+.gsa-coa__meta dt::after{content:": "}
+.gsa-coa__meta dd{display:inline;margin:0;font-weight:600}
+.gsa-coa__meta a{color:inherit}
+.gsa-coa__actions{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.8em}
+.gsa-coa-attribution,.gsa-verified{margin:.75em 0 0;color:var(--gsa-muted);font-size:.88em}
+
+/* Layouts */
+@media (min-width:640px){.gsa-coa--cards .gsa-coa__list{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}}
+.gsa-coa--list .gsa-coa__list{gap:0;border:1px solid var(--gsa-border);border-radius:var(--gsa-radius);background:var(--gsa-surface)}
+.gsa-coa--list .gsa-coa__item{border:0;border-radius:0;background:transparent;border-top:1px solid var(--gsa-border)}
+.gsa-coa--list .gsa-coa__item:first-child{border-top:0}
+@media (min-width:720px){
+.gsa-coa--table .gsa-coa__list{gap:0;border:1px solid var(--gsa-border);border-radius:var(--gsa-radius);overflow:hidden}
+.gsa-coa--table .gsa-coa__item{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) auto;gap:1em;align-items:center;border:0;border-radius:0;border-top:1px solid var(--gsa-border)}
+.gsa-coa--table .gsa-coa__item:first-child{border-top:0}
+.gsa-coa--table .gsa-coa__meta,.gsa-coa--table .gsa-coa__actions{margin:0}
+.gsa-coa--table .gsa-coa__variation{grid-column:1/-1}
+}
+.gsa-coa--compact .gsa-coa__list{display:flex;flex-wrap:wrap;gap:.5em}
+.gsa-coa--compact .gsa-coa__item{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;padding:.45em .75em}
+.gsa-coa--compact .gsa-coa__meta,.gsa-coa--compact .gsa-coa__actions{margin:0}
+.gsa-coa--compact .gsa-coa__issuer,.gsa-coa--compact .gsa-coa__meta div:nth-child(n+2){display:none}
+
+/* Buttons */
+.gsa-btn{display:inline-flex;align-items:center;gap:.4em;padding:.45em .9em;border-radius:var(--gsa-radius);font-size:.9em;font-weight:600;line-height:1.2;text-decoration:none;border:1px solid var(--gsa-accent);cursor:pointer}
+.gsa-btn:focus-visible{outline:2px solid var(--gsa-accent);outline-offset:2px}
+.gsa-btn--filled .gsa-btn--primary{background:var(--gsa-accent);color:var(--gsa-accent-text)}
+.gsa-btn--filled .gsa-btn--ghost,.gsa-btn--outline .gsa-btn{background:transparent;color:var(--gsa-accent)}
+.gsa-btn--outline .gsa-btn--primary:hover,.gsa-btn--outline .gsa-btn--primary:focus{background:var(--gsa-accent);color:var(--gsa-accent-text)}
+.gsa-btn--link .gsa-btn{border:0;padding:0;background:none;color:var(--gsa-accent);text-decoration:underline;text-underline-offset:2px}
+
+/* Buy box */
+.gsa-buybox{margin:.75em 0 1em}
+
+/* Testing Q&A */
+.gsa-coa__qa{margin-top:1em;border-top:1px solid var(--gsa-border)}
+.gsa-coa__qa details{border-bottom:1px solid var(--gsa-border);padding:.55em 0}
+.gsa-coa__qa summary{cursor:pointer;font-weight:600}
+.gsa-coa__qa p{margin:.45em 0 0;color:var(--gsa-text)}
+
+/* Badges and chip */
+.gsa-badge{display:inline-block;margin:.35em 0}
+.gsa-badge a{display:inline-flex;align-items:center;gap:.4em;color:var(--gsa-text);text-decoration:none;font-size:.88em;font-weight:600}
+.gsa-badge--pill a{padding:.35em .8em;border:1px solid var(--gsa-border);border-radius:999px;background:var(--gsa-surface)}
+.gsa-badge--pill .gsa-icon,.gsa-badge--seal .gsa-icon{color:var(--gsa-accent)}
+.gsa-badge--seal a{padding:.5em .9em;border:2px solid var(--gsa-accent);border-radius:var(--gsa-radius);background:var(--gsa-surface);text-transform:uppercase;letter-spacing:.04em;font-size:.78em}
+.gsa-badge--text a{text-decoration:underline;font-weight:500}
+.gsa-badge__id{display:block;font-weight:400;color:var(--gsa-muted);margin-left:.4em}
+.gsa-badge--footer{display:block;text-align:center;padding:12px 16px;margin:0}
+.gsa-chip{display:inline-flex;align-items:center;gap:.3em;margin:.25em 0 .4em;padding:.15em .55em;border-radius:999px;background:var(--gsa-surface);border:1px solid var(--gsa-border);color:var(--gsa-text);font-size:.78em;font-weight:600}
+.gsa-chip .gsa-icon{color:var(--gsa-accent)}
+
+/* Order receipts and My Account */
+.gsa-receipt{margin:.35em 0 0;font-size:.9em}
+.gsa-receipt a{color:inherit}
+.gsa-account-coas{width:100%}
+
+/* PDF viewer */
+.gsa-viewer{width:min(960px,96vw);height:min(88vh,1200px);padding:0;border:1px solid var(--gsa-border);border-radius:var(--gsa-radius);background:var(--gsa-surface);color:var(--gsa-text)}
+.gsa-viewer::backdrop{background:rgba(0,0,0,.55)}
+.gsa-viewer__bar{display:flex;justify-content:space-between;gap:1em;align-items:center;padding:.5em .75em;border-bottom:1px solid var(--gsa-border)}
+.gsa-viewer iframe{width:100%;height:calc(100% - 3em);border:0}
+
+/* Library */
+.gsa-coa-library{color:var(--gsa-text)}
+.gsa-coa-library-search{display:flex;flex-wrap:wrap;gap:.5em 1em;align-items:flex-end;margin-bottom:1em}
+.gsa-coa-library-table{width:100%;border-collapse:collapse}
+.gsa-coa-library-table th,.gsa-coa-library-table td{padding:.55em .6em;border-bottom:1px solid var(--gsa-border);text-align:left;vertical-align:top}
+.gsa-coa-library-pages{margin-top:1em;display:flex;gap:.5em;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){.gsa-btn{transition:background-color .15s,color .15s}}

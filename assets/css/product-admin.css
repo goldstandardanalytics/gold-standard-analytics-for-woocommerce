@@ -1,0 +1,21 @@
+#woocommerce-product-data fieldset.goldstan-test-options > label.goldstan-test-option {
+	float: none;
+	display: block;
+	width: auto;
+	margin: 0 0 6px;
+	padding: 0;
+	line-height: 1.5;
+}
+
+#woocommerce-product-data fieldset.goldstan-test-options > label.goldstan-test-option:last-child {
+	margin-bottom: 0;
+}
+
+#woocommerce-product-data p.goldstan-checkbox-field > label.goldstan-wide-checkbox {
+	float: none;
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	line-height: 1.5;
+}
